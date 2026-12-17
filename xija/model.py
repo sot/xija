@@ -729,7 +729,8 @@ model = xija.XijaModel(
         # Stack the input dvals.  This *copies* the data values.
         self.n_preds = len(preds)
         self.mvals = np.hstack([comp.dvals for comp in preds + unpreds])
-        self.mvals.shape = (len(comps), -1)  # why doesn't this use vstack?
+        # why doesn't this use vstack?
+        self.mvals = self.mvals.reshape((len(comps), -1))
         self.cvals = self.mvals[:, 0::2]
 
     def make_tmal(self):
