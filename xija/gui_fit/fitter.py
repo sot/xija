@@ -143,7 +143,7 @@ class FitWorker:
         ui.add_user_pars("xijamod", self.model.parnames)
         ui.set_model(1, "xijamod")
         calc_stat = CalcStat(self.model, self.child_pipe, self.maxiter)
-        ui.load_user_stat("xijastat", calc_stat, lambda x: np.ones_like(x))
+        ui.load_user_stat("xijastat", calc_stat, np.ones_like)
         ui.set_stat(xijastat)  # type: ignore  # noqa: F821, PGH003
 
         # Set frozen, min, and max attributes for each xijamod parameter

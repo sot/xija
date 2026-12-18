@@ -512,7 +512,7 @@ class XijaModel:
 
         model_spec["limits"] = self.limits
 
-        stringfy = lambda x: (str(x) if isinstance(x, component.ModelComponent) else x)
+        stringfy = lambda x: str(x) if isinstance(x, component.ModelComponent) else x
         for comp in self.comps:
             init_args = [stringfy(x) for x in comp.init_args]
             init_kwargs = {k: stringfy(v) for k, v in comp.init_kwargs.items()}
