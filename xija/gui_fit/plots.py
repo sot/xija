@@ -183,7 +183,7 @@ def annotate_limits(limits, ax, dir="h"):
     draw_line = getattr(ax, f"ax{dir}line")
     if limits["unit"] == "degF":
         # convert degF to degC
-        convert = lambda x: F_to_C(x)
+        convert = F_to_C
     else:
         # leave it alone
         convert = lambda x: x
